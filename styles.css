@@ -1,0 +1,379 @@
+
+
+/* ============ GLOBAL THEME (VIBRANT) ============ */
+:root {
+  --bg-1: #3a0ca3;        /* deep purple */
+  --bg-2: #4361ee;        /* royal blue */
+  --accent: #1de9b6;      /* vibrant teal */
+  --accent-2: #ff9100;    /* bright orange */
+  --text: #ffffff;        /* primary text */
+  --muted: #e0e0e0;       /* secondary text */
+  --card-border: rgba(255,255,255,0.14);
+  --card-bg-1: rgba(255,255,255,0.10);
+  --card-bg-2: rgba(255,255,255,0.04);
+  --maxw: 1200px;
+}
+
+/* ============ BASE ============ */
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: var(--text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.container{ max-width: var(--maxw); margin-inline: auto; padding: 24px; }
+
+/* ============ HERO SECTION (Section 1) ============ */
+.hero{
+  position: relative;
+  min-height: 90svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(48px, 8vw, 96px) 0;
+  isolation: isolate;
+}
+/* Soft accent glow from the top */
+.hero::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(600px 240px at 50% 0%, rgba(29,233,182,0.28), transparent 60%);
+  filter: blur(40px);
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* centers horizontally */
+  text-align: center;    /* centers text like "Meet the Team" */
+}
+
+
+.logo {
+  width: 80px;    /* increased from ~36px */
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+.badge {
+  padding: .3rem;                /* tighter padding since text is gone */
+  border: 2px solid var(--accent);
+  background: linear-gradient(180deg, rgba(29,233,182,.18), rgba(29,233,182,.06));
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Titles */
+.title {
+  margin: 16px 0 32px 0;   /* increased bottom margin */
+  font-size: clamp(2.2rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  background: linear-gradient(180deg, var(--text), #d8d9de);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 16px rgba(29,233,182,0.10);
+}
+
+
+.subtitle{
+  margin: 0 0 28px 0;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+
+/* Team name tiles under hero title */
+.names {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 800px;      /* slightly narrower */
+  margin: 0 auto;        /* centers the grid */
+  justify-content: center; /* ensures grid stays centered */
+}
+
+.name-card{
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, var(--card-bg-1), var(--card-bg-2));
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(2px);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.name-card:hover{
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.40);
+  background: linear-gradient(180deg, rgba(29,233,182,.16), rgba(29,233,182,.06));
+}
+.name{ font-weight: 600; font-size: 1.05rem; }
+.role{ color: var(--accent-2); font-size: .9rem; letter-spacing: .02em; }
+
+/* Divider + (optional) scroll cue; hide if not used */
+.divider{ height: 1px; width: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); margin: 28px 0; }
+.scroll-cue{ margin-top: 24px; color: var(--muted); display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; }
+.scroll-cue svg{ opacity: .9; }
+
+/* ============ SECTION 2: Our Background (Bios) ============ */
+.section-bg{
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+.section-title{
+  margin: 0 0 24px 0;
+  font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* 2x2 grid on desktop, stack on mobile */
+.bio-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 720px){
+  .bio-grid{ grid-template-columns: 1fr; }
+}
+
+.bio-card{
+  position: relative;
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, var(--card-bg-1), var(--card-bg-2));
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(2px);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.bio-card:hover{
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.40);
+  background: linear-gradient(180deg, rgba(29,233,182,.16), rgba(29,233,182,.06));
+}
+
+.bio-header{
+  display: flex; align-items: start; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px;
+}
+.bio-name{
+  margin: 0;
+  font-weight: 800;
+  color: var(--accent-2);   /* bright orange name */
+  font-size: 1.05rem;
+}
+.bio-role{
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.bio-text{
+  margin: 8px 0 0 0;
+  line-height: 1.5;
+  color: var(--text);
+}
+.bio-text a{ color: var(--accent); text-decoration: underline; }
+
+/* Links (LinkedIn icon button) */
+.bio-links{
+  display: inline-flex; gap: 8px; margin-left: auto;
+}
+.icon-link{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  color: var(--accent);
+  border: 1px solid rgba(29,233,182,.60);
+  background: linear-gradient(180deg, rgba(29,233,182,.12), rgba(29,233,182,.05));
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease, background .2s ease;
+}
+.icon-link svg{ display:block; width:18px; height:18px; }
+.icon-link:hover{
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  color: #0b0b0c;
+  background: var(--accent);
+}
+
+/* ============ ACCESSIBILITY ============ */
+@media (prefers-reduced-motion: reduce){
+  .name-card, .bio-card, .icon-link{ transition: none; }
+}
+/* Center hero title */
+.title {
+  margin: 16px 0 8px 0;
+  font-size: clamp(2.2rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;             /* NEW */
+  background: linear-gradient(180deg, var(--text), #d8d9de);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 16px rgba(29,233,182,0.10);
+}
+
+/* Center section titles (like Our Background) */
+.section-title {
+  margin: 0 0 24px 0;
+  font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-align: center;             /* NEW */
+}
+.logo {
+  width: 32px; 
+  height: 32px; 
+  border-radius: 6px;
+  display: block;         /* ensure it shows */
+  object-fit: cover;      /* keeps proportions */
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .5rem .9rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(29,233,182,.18), rgba(29,233,182,.06));
+}
+/* Show ONLY the logo (no ring style), center it, and make it big */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;                 /* remove inner padding */
+  background: transparent;    /* no gradient frame */
+  border: none;               /* remove the ring */
+  margin-bottom: 28px;        /* space below logo */
+}
+
+/* Make sure the image is visible and large */
+.logo {
+  display: block !important;  /* overrides any earlier display:none */
+  width: 100px;               /* adjust to taste: 80–140px */
+  height: 100px;
+  object-fit: contain;        /* keep proportions */
+  border-radius: 12px;        /* set 50% if you want a circle */
+}
+
+/* Keep hero contents centered */
+.hero-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;        /* centers the badge + title */
+  text-align: center;
+}
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.35); /* semi-transparent background */
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+.hero {
+  padding-top: 100px; /* prevents content hiding under navbar */
+}
+/* ===== Section 3: Contact Us ===== */
+.section-contact {
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+
+.contact-table {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: linear-gradient(180deg, var(--card-bg-1), var(--card-bg-2));
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.contact-table th,
+.contact-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.contact-table th {
+  background: rgba(0,0,0,0.25);
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.contact-table td {
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.contact-table tr:last-child td {
+  border-bottom: none;
+}
+
+.contact-table a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+.contact-table a:hover {
+  text-decoration: underline;
+}
